@@ -3,13 +3,13 @@
 * `sbi` currently uses the [Semver 2.0.0](https://semver.org/) convention.
 * Edit the version number in the tuple at `sbi/sbi/__version__.py`.
 ## Collect a list of relevant changes
-* Report the changes in `changelog.md` under the version-number header. Include links to the pull requests that implemented each of the changes
-* One line per change.
-* Credit contributors.
+* Edit `changelog.md`, add a new version number header and report chanes below it.
+* Use one line per change, include links to the pull requests that implemented each of the changes.
+* **Credit contributors**!
 * If there are new package dependencies or updated version constraints for the existing dependencies, add/modify the corresponding entries in `setup.py` and `environment.yml`.
 ## Run tests locally and make sure they pass
 * Run the **full test suite, including slow tests.**
-* This is the time to rebase the main branch onto the release branch.
+* This is the time to commit changes to `__version__.py`, `changelog.md` and other modified release-related files such as `setup.py` or `environment.yml` to `main`. 
 ## Upload via the command line
 * Run `python setup.py upload`. It takes care of
   * Building a source and wheel distribution
