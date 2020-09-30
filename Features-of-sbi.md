@@ -29,7 +29,10 @@ This page lists some high-level features of sbi.
 ## Error reporting and logging
 * ...
 ## Sampling
-* ...
+* Sample using rejection sampling from posterior obtained with SNPE
+* MCMC sampling for SNPE (in case of high leakage), SNLE, SNRE. Slice sampling with numpy is vectorized for speed. Other samplers are based on pyro (slice, HMC, NUTS).
+* Sampling from posterior that has been conditioned on a subset of parameters.
+
 ## Analysis of resulting posteriors
 * Plot samples in a 2D grid showing marginals and pairwise marginals of the parameters (`pairplot`)
 * Plot densities in a 2D grid showing conditionals and pairwise conditionals of two parameters on all the others (`conditional_pairplot`).
