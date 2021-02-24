@@ -17,7 +17,7 @@
   * Creating a new local tag named `v<version_number>` (e.g. `v0.8.0`) and pushing it to the Github repository.
 * on https://github.com/mackelab/sbi/releases click `edit` on the newly-created tag and copy the relevant contents from `changelog.md` in there.
 ## Update the documentation to the new version
-If docs changed, update the docs according to `docs/README.md`. Currently this means running:
+If docs changed, update the docs according to `docs/README.md`. Currently this means running in `docs/` folder:
 ```
-jupyter nbconvert --to markdown ../tutorial/*.ipynb --output-dir docs/tutorial/ && mkdocs gh-deploy
+jupyter nbconvert --to markdown ../tutorials/*.ipynb --output-dir docs/tutorial/ && mkdocs gh-deploy
 ```
