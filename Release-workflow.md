@@ -3,7 +3,7 @@
 * `sbi` currently uses the [Semver 2.0.0](https://semver.org/) convention.
 * Edit the version number in the tuple at `sbi/sbi/__version__.py`.
 ## Collect a list of relevant changes
-* Edit `changelog.md`, add a new version number header and report chanes below it.
+* Edit `changelog.md`, add a new version number header and report changes below it.
 * Use one line per change, include links to the pull requests that implemented each of the changes.
 * **Credit contributors**!
 * If there are new package dependencies or updated version constraints for the existing dependencies, add/modify the corresponding entries in `setup.py` and `environment.yml`.
