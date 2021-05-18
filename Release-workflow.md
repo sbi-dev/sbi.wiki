@@ -13,7 +13,7 @@
 ## Upload via the command line
 * Run `python setup.py upload`. It takes care of
   * Building a source and wheel distribution
-  * Uploading to PyPI via twine (you will need maintainer permissions on Pypi. Talk to @meteore or @jan-matthis.)
+  * Uploading to PyPI via twine (you will need maintainer permissions on Pypi. Talk to @meteore.)
   * Creating a new local tag named `v<version_number>` (e.g. `v0.8.0`) and pushing it to the Github repository.
 * on https://github.com/mackelab/sbi/releases click `edit` on the newly-created tag and copy the relevant contents from `changelog.md` in there.
 ## Update the documentation to the new version
