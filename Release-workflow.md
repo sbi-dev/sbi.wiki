@@ -19,5 +19,7 @@
 ## Update the documentation to the new version
 If docs changed, update the docs according to `docs/README.md`. Currently this means running in `docs/` folder:
 ```
-jupyter nbconvert --to markdown ../tutorials/*.ipynb --output-dir docs/tutorial/ && mkdocs gh-deploy
+mkdir -p docs/examples/ && mkdir -p docs/tutorial/
+jupyter nbconvert --to markdown ../examples/*.ipynb --output-dir docs/examples/ && jupyter nbconvert --to markdown ../tutorials/*.ipynb --output-dir docs/tutorial/ 
+mkdocs gh-deploy
 ```
