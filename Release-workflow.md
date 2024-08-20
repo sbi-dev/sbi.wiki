@@ -10,16 +10,18 @@
 ## Run tests locally and make sure they pass
 * Run the **full test suite, including slow tests.**
 * This is the time to commit changes to `__version__.py`, `changelog.md` and other modified release-related files such as `setup.py` or `environment.yml` to `main`. 
-## Upload via the command line
-* Run `python setup.py upload`. It takes care of
-  * Building a source and wheel distribution
-  * Uploading to PyPI via twine (you will need maintainer permissions on Pypi. Talk to @meteore.)
-  * Creating a new local tag named `v<version_number>` (e.g. `v0.8.0`) and pushing it to the Github repository.
+## Upload via the command line. 
+
+You need access to the `sbi` PyPi account for doing this (talk the maintainers).
+
+- Install `build` and `twine`: `pip install build twine`
+- Use the build module to create the source distribution (.tar.gz) and the wheel (.whl) files:
+  - `python -m build`
+  - This will generate distribution archives (usually located in the dist/ directory).
+- Once the package is built, you can upload it to PyPI using twine:
+  - `twine upload dist/*`
+
 * on https://github.com/mackelab/sbi/releases click `edit` on the newly-created tag and copy the relevant contents from `changelog.md` in there.
 ## Update the documentation to the new version
-If docs changed, update the docs according to `docs/README.md`. Currently this means running in `docs/` folder:
-```
-mkdir -p docs/examples/ && mkdir -p docs/tutorial/
-jupyter nbconvert --to markdown ../examples/*.ipynb --output-dir docs/examples/ && jupyter nbconvert --to markdown ../tutorials/*.ipynb --output-dir docs/tutorial/ 
-mkdocs gh-deploy
+If docs changed, update the docs according to `docs/README.md`. Currently this happens automatically via GitHub Actions. 
 ```
