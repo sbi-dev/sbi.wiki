@@ -6,10 +6,10 @@
 * Edit `changelog.md`, add a new version number header and report changes below it.
 * Use one line per change, include links to the pull requests that implemented each of the changes.
 * **Credit contributors**!
-* If there are new package dependencies or updated version constraints for the existing dependencies, add/modify the corresponding entries in `setup.py` and `environment.yml`.
+* If there are new package dependencies or updated version constraints for the existing dependencies, add/modify the corresponding entries in `pyproject.toml`.
 ## Run tests locally and make sure they pass
 * Run the **full test suite, including slow tests.**
-* This is the time to commit changes to `__version__.py`, `changelog.md` and other modified release-related files such as `setup.py` or `environment.yml` to `main`. 
+* This is the time to commit changes to `__version__.py`, `changelog.md` and other modified release-related files such as `pyproject.toml` to `main`. 
 ## Upload via the command line. 
 
 You need access to the `sbi` PyPi account for doing this (talk the maintainers).
