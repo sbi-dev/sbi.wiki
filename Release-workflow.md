@@ -21,7 +21,6 @@ You need access to the `sbi` PyPi account for doing this (talk the maintainers).
 - Once the package is built, you can upload it to PyPI using twine:
   - `twine upload dist/*`
 
-* on https://github.com/mackelab/sbi/releases click `edit` on the newly-created tag and copy the relevant contents from `changelog.md` in there.
+* on https://github.com/sbi-dev/sbi/releases click `edit` on the newly-created tag and copy the relevant contents from `changelog.md` in there.
 ## Update the documentation to the new version
 If docs changed, update the docs according to `docs/README.md`. Currently this happens automatically via GitHub Actions. 
-```
