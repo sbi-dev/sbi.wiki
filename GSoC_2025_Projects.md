@@ -2,7 +2,9 @@
 
 ## Introduction
 
-[`sbi`](https://sbi-dev.github.io/sbi/latest/) is participating in the [2025 Google Summer of Code (GSoC)](https://opensource.googleblog.com/2025/01/google-summer-of-code-2025-is-here.html) under the [NumFOCUS GSoC application](https://github.com/numfocus/gsoc/blob/master/README.md). 
+[`sbi`](https://sbi-dev.github.io/sbi/latest/) is participating in the [2025 Google Summer of Code (GSoC)](https://opensource.googleblog.com/2025/01/google-summer-of-code-2025-is-here.html) under the [NumFOCUS GSoC application](https://github.com/numfocus/gsoc/blob/master/README.md). It is a good project to
+contribute to if you are interested in applying machine learning to solve real-world
+scientific problems, working with experts in the field. 
 
 `sbi` is an open source library for simulation-based inference (SBI). 
 What is SBI? Many researchers use computer simulations to
@@ -12,9 +14,7 @@ traditional Bayesian inference methods.  `sbi` offers a way to perform Bayesian
 inference *without* needing a likelihood function, by using the simulator itself. It
 uses modern probabilistic machine learning methods, like normalizing flows and neural
 posterior estimation, to make this possible.  `sbi` is built on PyTorch and is designed
-to be useful for both research and practical applications. It is a good project to
-contribute to if you are interested in applying machine learning to solve real-world
-scientific problems.
+to be useful for both research and practical applications. 
 
 ## Timeline
 
