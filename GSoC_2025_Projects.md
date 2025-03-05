@@ -103,7 +103,7 @@ will allow users to:
 
 - **Complexity**: High. Requires strong Python programming skills, solid understanding of PyTorch, familiarity with deep learning concepts (e.g., neural networks, transformers, backpropagation, optimization), basic knowledge of Bayesian inference.
 - **Duration**: 350h, depending on background and prior experience.
-- Mentors: @manuelgloeckler (@deismic)
+- **Mentors**: @manuelgloeckler (@deismic)
 
 This project focuses on implementing the Simformer algorithm, a novel approach to
 SBI introduced by [Gloeckler et al. (2024)](https://arxiv.org/abs/2404.09636), within the `sbi`
@@ -169,7 +169,7 @@ The original implementation is available in JAX at
 - **Complexity**: Intermediate. Strong Python programming skills, e.g., understanding of Python data structures like dictionaries and lists, and familiarity with object-oriented programming, understanding of Python type hints.
 concepts (e.g., neural networks, transformers, backpropagation, optimization), basic knowledge of Bayesian inference.
 - **Duration**: 175-350, depending on background and prior experience.
-- Mentors: @janosg (@janfb)
+- **Mentors**: @janosg (@janfb)
 
 This project aims to improve the robustness and developer experience of the `sbi`
 package by transitioning from "stringly typed" arguments to “strongly typed” arguments in
