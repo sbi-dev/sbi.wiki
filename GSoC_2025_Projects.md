@@ -31,16 +31,15 @@ learn a lot by exploring our [tutorials](https://sbi-dev.github.io/sbi/dev/tutor
 A key part of the GSoC _application process_ for SBI is making a contribution to the `sbi`
 codebase. This doesn't have to be a major feature; a small documentation improvement or
 a fix for a minor bug is perfectly fine.  You can find some good starting points by
-looking at our [beginner-friendly issues](https://github.com/sbi-dev/sbi/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22).  This contribution (your pull request) shows us that you can work with the code and are serious about contributing.
+looking at our [beginner-friendly issues](https://github.com/sbi-dev/sbi/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22). This contribution (your pull request) shows us that you can work with the code and are serious about contributing.
 
-For any questions, or to discuss project ideas, please reach out to us via [Link to Discord].
-We're happy to help!
+For any questions, or to discuss project ideas, please reach out to us via Discord ([get access here](https://github.com/sbi-dev/sbi/discussions/1318)). We're happy to help!
 
 ## Projects ideas
 
 We've listed some project ideas below to get you started, but we're also open to your
 own suggestions related to SBI! If you have an idea that's not on the list, please get
-in touch with us on Discord ([get access here](https://github.com/sbi-dev/sbi/discussions/1318)) *before* submitting a proposal. We won't consider proposals on unlisted topics from applicants who haven't discussed their idea with us first.
+in touch with us on Discord *before* submitting a proposal. We won't consider proposals on unlisted topics from applicants who haven't discussed their idea with us first.
 
 The ideas below are intentionally broad. Some might be too large for a single GSoC
 project.  Your proposal should focus on a specific, manageable set of tasks that you can
