@@ -1,9 +1,11 @@
 # Google Summer of Code with SBI
 
-## About
+## Introduction
 
-`sbi` (simulation-based inference) is a Python package that provides practical tools for
-solving inference problems in science.  Many researchers use computer simulations to
+[`sbi`](https://sbi-dev.github.io/sbi/latest/) is participating in the [2025 Google Summer of Code (GSoC)](https://opensource.googleblog.com/2025/01/google-summer-of-code-2025-is-here.html) under the [NumFOCUS GSoC application](https://github.com/numfocus/gsoc/blob/master/README.md). 
+
+`sbi` is an open source library for simulation-based inference (SBI). 
+What is SBI? Many researchers use computer simulations to
 understand complex systems, in fields like neuroscience, astrophysics, and epidemiology.
 Often, these simulations are so complex that it's difficult or impossible to use
 traditional Bayesian inference methods.  `sbi` offers a way to perform Bayesian
@@ -42,12 +44,15 @@ in touch with us on Discord ([get access here](https://github.com/sbi-dev/sbi/di
 
 The ideas below are intentionally broad. Some might be too large for a single GSoC
 project.  Your proposal should focus on a specific, manageable set of tasks that you can
-realistically complete within the GSoC timeframe.  We're generally looking for 350-hour
-projects. If you're interested in a 175-hour project, you *must* contact us on Discord to discuss your available time *before* applying.  We won't accept 175-hour applications from anyone we haven't spoken with about their time commitment.
+realistically complete within the GSoC timeframe. We have added estimates for the complexity and duration for each project, but of course this also depends on your background. Please feel free to reach out to us to discuss your application or any questions!
 
 ### 1) Bridging Simulation-Based Inference (SBI) and Probabilistic Programming
 
-**Project Overview:**
+#### Project Overview
+
+- **Complexity**: Intermediate. Requires solid Python programming skills, basic understanding of PyTorch and basic knowledge of Bayesian inference concepts (likelihood, posterior, prior, MCMC, variational inference).
+- **Duration**: 175-350h, depending on background and prior experience.
+- **Mentors**: @janfb (@manuelgloeckler)
 
 This project aims to connect the power of simulation-based inference (SBI) with the
 flexibility of probabilistic programming languages (PPLs) like PyMC and Pyro.  SBI lets
@@ -91,15 +96,14 @@ will allow users to:
 - **Stretch goal:** Provide infrastructure for defining models and samplers, and
   integrate this new functionality into `sbi` itself.
 
-**Required Skills:**
-
-- Solid Python programming skills.
-- Basic understanding of PyTorch.
-- Basic knowledge of Bayesian inference concepts (likelihood, posterior, prior).
 
 ### 2) Implementing the _Simformer_ Algorithm for Simulation-Based Inference
 
-**Project Overview:**
+#### Project Overview
+
+- **Complexity**: High. Requires strong Python programming skills, solid understanding of PyTorch, familiarity with deep learning concepts (e.g., neural networks, transformers, backpropagation, optimization), basic knowledge of Bayesian inference.
+- **Duration**: 350h, depending on background and prior experience.
+- Mentors: @manuelgloeckler (@deismic)
 
 This project focuses on implementing the Simformer algorithm, a novel approach to
 SBI introduced by [Gloeckler et al. (2024)](https://arxiv.org/abs/2404.09636), within the `sbi`
@@ -157,17 +161,15 @@ The original implementation is available in JAX at
    its performance to other SBI methods.
 - **Stretch Goal:** Explore and implement extensions to the Simformer improving training stability/efficiency with alternative training objectives, support for joint distributions with dynamic dimension, and flexible and structured Tokenizers that allow to assignment of embedding nets to variables of a certain data type (i.e. a cnn for an image), compressing it to a single (or few) tokens.
 
-**Required Skills:**
-
-- Strong Python programming skills.
-- Solid understanding of PyTorch.
-- Familiarity with deep learning concepts (e.g., neural networks, transformers,
-  backpropagation, optimization).
-- Basic knowledge of Bayesian inference.
 
 ### 3) From "Stringly Typed" to "Strongly Typed" Arguments in `sbi`
 
-**Project Overview (potentially a 175h project):**
+#### Project Overview
+
+- **Complexity**: Intermediate. Strong Python programming skills, e.g., understanding of Python data structures like dictionaries and lists, and familiarity with object-oriented programming, understanding of Python type hints.
+concepts (e.g., neural networks, transformers, backpropagation, optimization), basic knowledge of Bayesian inference.
+- **Duration**: 175-350, depending on background and prior experience.
+- Mentors: @janosg (@janfb)
 
 This project aims to improve the robustness and developer experience of the `sbi`
 package by transitioning from "stringly typed" arguments to “strongly typed” arguments in
@@ -204,10 +206,3 @@ valuable in any software engineering role.
 - **MVP:** A refactored version of at least one key function (e.g., a function accepting a `density_estimator` argument) that uses enums instead of strings for option selection.  This should include updated documentation and tests.
 - **Main Goal:**  A significant portion of the `sbi` codebase refactored to use enums and Pydantic models (or dataclasses) for argument specification, leading to improved type safety, better developer experience, and reduced risk of user errors.  This should include comprehensive documentation and updated unit tests.
 - **Stretch Goal:** Explore generating documentation automatically from the typed definitions.
-
-**Required Skills:**
-
-- Strong Python programming skills.
-- Understanding of Python data structures like dictionaries and lists, and familiarity
-  with class-based programming.
-- Understanding of Python type hints.
