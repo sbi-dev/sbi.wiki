@@ -12,7 +12,7 @@
 * This is the time to commit changes to `__version__.py`, `changelog.md` and other modified release-related files such as `pyproject.toml` to `main`. 
 ## Upload via the command line. 
 
-You need access to the `sbi` PyPi account for doing this (talk the maintainers).
+You need access to the `sbi` PyPi account for doing this (talk to the maintainers).
 
 - Install `build` and `twine`: `pip install build twine`
 - Use the build module to create the source distribution (.tar.gz) and the wheel (.whl) files:
