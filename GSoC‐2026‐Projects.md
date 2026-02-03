@@ -19,7 +19,7 @@ to be useful for both research and practical applications.
 
 If you're interested in contributing to `sbi` through Google Summer of Code, a good first
 step is to get familiar with our project. We recommend starting by reading our
-[contributing guide](https://sbi-dev.github.io/sbi/latest/contribute/). Since `sbi` is built
+[contributing guide](https://sbi.readthedocs.io/en/latest/contributing.html). Since `sbi` is built
 on PyTorch, having a basic understanding of PyTorch will be very helpful (see more prerequisites below). We also recommend exploring our [tutorials](https://sbi.readthedocs.io/en/latest/advanced_tutorials.html) in the `sbi` documentation – they show how to use the package in practice.
 
 A key part of the GSoC _application process_ for SBI is making a contribution to the `sbi`
@@ -31,6 +31,7 @@ looking at our [beginner-friendly issues](https://github.com/sbi-dev/sbi/issues?
 
 - [Documentation](https://sbi.readthedocs.io/)
 - [GitHub Repository](https://github.com/sbi-dev/sbi)
+- [Contribution Guide](https://sbi.readthedocs.io/en/latest/contributing.html)
 - [Paper: "sbi reloaded" (JOSS 2025)](https://joss.theoj.org/)
 - [Paper: SBI: A Practical Guide](https://arxiv.org/abs/2508.12939)
 
