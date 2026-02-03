@@ -91,7 +91,7 @@ This project will integrate azula as an optional sampling backend while preservi
 
 | **Size** | **Difficulty** | **Mentors** |
 |----------|----------------|-------------|
-| Small-Medium (~90-175 hours) | Medium | TBC |
+| Small (~90 hours) | Medium | TBC |
 
 
 ### 2. Neural Network Builder API Refactor
