@@ -91,7 +91,7 @@ This project will integrate azula as an optional sampling backend while preservi
 
 | **Size** | **Difficulty** | **Mentors** |
 |----------|----------------|-------------|
-| Medium (~175 hours) | Medium | TBC |
+| Medium (~175 hours) | Medium | Nicholas Junge, Jan Teusen |
 
 
 ### 2. Neural Network Builder API Refactor
@@ -157,7 +157,7 @@ The `DensityEstimatorBuilder` validates configuration at construction time (fail
 
 | **Size** | **Difficulty** | **Mentors** |
 |----------|----------------|-------------|
-| Large (~350 hours) | Hard | TBC |
+| Large (~350 hours) | Hard | Jan Teusen, Nicholas Junge |
 
 ---
 
@@ -232,7 +232,8 @@ Your proposal should include:
 
 ## Mentors
 
-- **Jan Teusen (Boelts)** – GSoC Org Admin, sbi maintainer
+- **Jan Teusen (Boelts)** – AppliedAI Institute for Europe, GSoC Org Admin, `sbi` maintainer
+- **Nicholas Junge** – AppliedAI Institute for Europe, GSoC Mentor
 - more mentors to be confirmed.
 
 Contact us via [GitHub Discussions](https://github.com/sbi-dev/sbi/discussions) or via Discord.
