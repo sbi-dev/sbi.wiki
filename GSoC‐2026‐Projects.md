@@ -2,12 +2,11 @@
 
 ## Introduction
 
-[`sbi`](https://sbi-dev.github.io/sbi/latest/) is participating in the [2025 Google Summer of Code (GSoC)](https://opensource.googleblog.com/2025/01/google-summer-of-code-2025-is-here.html) under the [NumFOCUS GSoC application](https://github.com/numfocus/gsoc/blob/master/README.md). It is a good project to
+[`sbi`](https://sbi-dev.github.io/sbi/latest/) is participating in the [Google Summer of Code (GSoC)](https://summerofcode.withgoogle.com/) under the [NumFOCUS GSoC application](https://github.com/numfocus/gsoc/blob/master/README.md). It is a good project to
 contribute to if you are interested in applying machine learning to solve real-world
 scientific problems, working with experts in the field. 
 
-`sbi` is an open source library for simulation-based inference (SBI). 
-What is SBI? Many researchers use computer simulations to
+`sbi` is an open source library for simulation-based inference (SBI). Many researchers use computer simulations to
 understand complex systems, in fields like neuroscience, astrophysics, and epidemiology.
 Often, these simulations are so complex that it's difficult or impossible to use
 traditional Bayesian inference methods.  `sbi` offers a way to perform Bayesian
@@ -16,22 +15,36 @@ uses modern probabilistic machine learning methods, like normalizing flows and n
 posterior estimation, to make this possible.  `sbi` is built on PyTorch and is designed
 to be useful for both research and practical applications. 
 
-## Timeline
-
-The timeline of the GSoC internships is available at the [GSoC website](https://developers.google.com/open-source/gsoc/timeline).
-
 ## How to apply
 
-If you're interested in contributing to `sbi` through Google Summer of Code, a great first
+If you're interested in contributing to `sbi` through Google Summer of Code, a good first
 step is to get familiar with our project. We recommend starting by reading our
 [contributing guide](https://sbi-dev.github.io/sbi/latest/contribute/). Since `sbi` is built
-on PyTorch, having a basic understanding of PyTorch will be very helpful. You can also
-learn a lot by exploring our [tutorials](https://sbi-dev.github.io/sbi/dev/tutorials/) in the `sbi` documentation – they show how to use the package in practice.
+on PyTorch, having a basic understanding of PyTorch will be very helpful (see more prerequisites below). We also recommend exploring our [tutorials](https://sbi.readthedocs.io/en/latest/advanced_tutorials.html) in the `sbi` documentation – they show how to use the package in practice.
 
 A key part of the GSoC _application process_ for SBI is making a contribution to the `sbi`
 codebase. This doesn't have to be a major feature; a small documentation improvement or
 a fix for a minor bug is perfectly fine.  You can find some good starting points by
 looking at our [beginner-friendly issues](https://github.com/sbi-dev/sbi/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22). This contribution (your pull request) shows us that you can work with the code and are serious about contributing.
+
+**Useful Links:**
+
+- [Documentation](https://sbi.readthedocs.io/)
+- [GitHub Repository](https://github.com/sbi-dev/sbi)
+- [Paper: "sbi reloaded" (JOSS 2025)](https://joss.theoj.org/)
+- [Paper: SBI: A Practical Guide](https://arxiv.org/abs/2508.12939)
+
+## Prerequisites
+
+All projects require:
+
+- Python proficiency
+- Familiarity with PyTorch
+- Experience with NumPy/SciPy scientific computing stack
+- Ability to write tests with pytest
+- Familiarity with git and GitHub workflow
+
+Project-specific skills are listed below.
 
 For any questions, or to discuss project ideas, please reach out to us via Discord ([get access here](https://github.com/sbi-dev/sbi/discussions/1318)). We're happy to help!
 
@@ -45,163 +58,180 @@ The ideas below are intentionally broad. Some might be too large for a single GS
 project.  Your proposal should focus on a specific, manageable set of tasks that you can
 realistically complete within the GSoC timeframe. We have added estimates for the complexity and duration for each project, but of course this also depends on your background. Please feel free to reach out to us to discuss your application or any questions!
 
-### 1) Bridging Simulation-Based Inference (SBI) and Probabilistic Programming
+### 1. Integrate Azula Library for Diffusion Sampling
 
-#### Project Overview
+#### Description
 
-- **Complexity**: Intermediate. Requires solid Python programming skills, basic understanding of PyTorch and basic knowledge of Bayesian inference concepts (likelihood, posterior, prior, MCMC, variational inference).
-- **Duration**: 175-350h, depending on background and prior experience.
-- **Mentors**: @janfb (@manuelgloeckler)
+sbi implements score-based diffusion methods (FMPE, NPSE) for posterior estimation. Currently, sbi handles both training and sampling internally. The [azula](https://github.com/probabilists/azula) library provides state-of-the-art diffusion samplers (Heun, DDIM, DDPM, Adams-Bashforth) with Karras preconditioning and flexible noise schedules.
 
-This project aims to connect the power of simulation-based inference (SBI) with the
-flexibility of probabilistic programming languages (PPLs) like PyMC and Pyro.  SBI lets
-us perform Bayesian inference even when we don't have a traditional likelihood function
-– instead, we use a simulator to generate data.  SBI learns an *approximate* likelihood
-from these simulations.  PPLs, on the other hand, provide powerful tools for building
-and performing inference with complex Bayesian models, including hierarchical models.
-This project will bridge the gap, making it easier to use SBI-learned likelihoods within
-the rich modeling environment of PPLs.
+This project will integrate azula as an optional sampling backend while preserving sbi's training-side optimizations. A first suggestion for a potential design of this feature has been discussed in [#1468](https://github.com/sbi-dev/sbi/issues/1468), the design choices can be adapted during the initial planning or proposal phase. 
 
-**Why is this important?**
+#### Expected Outcomes
 
-Many real-world problems involve hierarchical structures – for example, analyzing data
-from multiple individuals, each with multiple measurements, or modeling variations
-across different experimental conditions.  PPLs excel at handling these hierarchical
-models.  Currently, using SBI with these kinds of complex models is challenging. This
-project will unlock the ability to combine the strengths of both approaches: using SBI
-to handle the simulator, and a PPL to handle the hierarchical structure and advanced
-inference techniques.
+1. **`SBIDenoiser` adapter**: Bridge class connecting sbi's score estimator interface to azula's denoiser protocol
+2. **`AzulaDiffuser` wrapper**: User-facing class exposing azula samplers (Heun, DDIM, etc.) with sbi-compatible API
+3. **Shape broadcasting utilities**: Handle dimension conventions between libraries (azula: `[B]`, sbi: `[B, 1, ...]`)
+4. **Comprehensive benchmarks**: Compare azula samplers against sbi's current ODE solver on standard tasks (two-moons, SLCP, Gaussian mixture)
+5. **Documentation and examples**: Tutorial showing how to use azula samplers with FMPE/NPSE
 
-**Project Goals:**
+#### Required Skills
 
-The core idea is to make the "synthetic" (approximate) likelihoods learned by SBI
-compatible with the model specification and inference engines like Pyro. This
-will allow users to:
+- PyTorch and neural network basics
+- Prior exposure to generative models (VAEs, normalizing flows, or diffusion models) is beneficial
+- Understanding of score-based generative models (can be deepened during community bonding)
+- Familiarity with ODE solvers is helpful but not required
 
-1. **Define a simulator** (as usual in SBI).
-2. **Train an SBI method** (NLE, or NRE) to learn an approximate likelihood.
-3. **Use this learned likelihood** within a Pyro model, just like any other likelihood function.
-4. **Use this learned likelihood** within a (hierachical) Bayesian model.
-5. **Perform inference** (e.g., MCMC or Variational Inference) using the PPL's built-in tools.
+#### Resources
 
-**Expected Output:**
+- [Azula documentation](https://azula.readthedocs.io/)
+- sbi's `VectorFieldPosterior` and `ConditionalVectorFieldEstimator` classes
+- Related issue: [#1468](https://github.com/sbi-dev/sbi/issues/1468)
+- Related PR: [#1736 - explicit noise schedules](https://github.com/sbi-dev/sbi/pull/1736)
 
-- **Minimal Goal:** A working example demonstrating inference on a
-    simple model (e.g., inferring the mean of a Gaussian distribution) within Pyro, where the likelihood is a "synthetic likelihood" learned by SBI.
-- **Main Goal:**  A working example demonstrating inference in a multi-level
-    hierarchical model (e.g., a model with group-level and individual-level parameters)
-    within Pyro, using a synthetic likelihood learned by SBI. This will showcase
-    the power of the integration for more complex, real-world scenarios.
-- **Stretch goal:** Provide infrastructure for defining models and samplers, and
-  integrate this new functionality into `sbi` itself.
+| **Size** | **Difficulty** | **Mentors** |
+|----------|----------------|-------------|
+| Small-Medium (~90-175 hours) | Medium | TBC |
 
 
-### 2) Implementing the _Simformer_ Algorithm for Simulation-Based Inference
+### 2. Neural Network Builder API Refactor
 
-#### Project Overview
+#### Description
 
-- **Complexity**: High. Requires strong Python programming skills, solid understanding of PyTorch, familiarity with deep learning concepts (e.g., neural networks, transformers, backpropagation, optimization), basic knowledge of Bayesian inference.
-- **Duration**: 350h, depending on background and prior experience.
-- **Mentors**: @manuelgloeckler (@deismic)
+sbi's neural network factory functions (`posterior_nn`, `likelihood_nn`, `classifier_nn`) have grown organically and now have several usability issues:
 
-This project focuses on implementing the Simformer algorithm, a novel approach to
-SBI introduced by [Gloeckler et al. (2024)](https://arxiv.org/abs/2404.09636), within the `sbi`
-Python package. The Simformer offers a unified, "all-in-one" framework for SBI,
-integrating posterior estimation, likelihood estimation, and posterior predictions. This
-project involves translating the theoretical concepts and mathematical formulation of
-the Simformer into a robust, well-tested, and user-friendly PyTorch implementation
-within `sbi`.
+| Problem | Current Behavior |
+|---------|------------------|
+| **Late validation** | Invalid model + kwargs fail only at build time, not when configured |
+| **Mixed concerns** | Z-scoring statistics computed inside model construction |
+| **Opaque configuration** | Builder callables cannot be inspected or serialized |
 
-This project provides a chance to implement and contribute a state-of-the-art deep
-learning algorithm for simulation-based inference, gaining practical experience with
-Transformer architectures and contributing to a growing area of research.
+This project will refactor the neural network builder infrastructure to provide a cleaner internal API, improved user experience, and clear separation of concerns. The goal is fail-fast validation, inspectable configuration, and a layered API from high-level convenience to low-level flexibility. Implementation may follow a more functional approach (stateless functions, immutable configs) or retain sbi's object-oriented patterns—both are valid as long as the core issues are addressed.
 
-**Background: What is the Simformer?**
+#### API Design Example (OOP approach)
 
-Traditional SBI methods often specialize in either posterior estimation (e.g., `NPE`) or
-likelihood estimation (e.g., `NLE`). The Simformer breaks this dichotomy by framing SBI
-as a sequence modeling problem.  It leverages a Transformer architecture, commonly used in natural language processing, to model the joint distribution of parameters and simulation outputs.  This allows the Simformer to, at inference time, perform arbitrary
-conditioning of the joint, e.g., condition on the observed data to approximate the
-posterior, or condition on parameters to approximate the likelihood; all within a single,
-unified framework.  This additionally allows the application of sbi to problems with dynamic dimensionality (i.e. functional variables). The architecture is described in detail in Gloeckler et al. (2024) and
-in a helpful blog post
-([https://transferlab.ai/pills/2024/all-in-one-simulation-based-inference/](https://transferlab.ai/pills/2024/all-in-one-simulation-based-inference/)).
-The original implementation is available in JAX at
-[https://github.com/mackelab/simformer](https://github.com/mackelab/simformer).
+The refactored API would provide three levels of control:
 
-**Project Goals:**
+```python
+# High-level: String-based (quick experimentation, deprecated but supported)
+trainer = NPE(prior, density_estimator="maf")
 
-1. **Implement the Core Simformer components in PyTorch:**  Translate the mathematical
-   formulation of the Simformer (as described in the paper and blog post) into Python
-   code using PyTorch, using the JAX implementation as a guideline. This includes:
-    - Designing and implementing the Transformer architecture, specifically tailored for SBI, in PyTorch.  This will likely involve adapting components from existing Transformer implementations. Specifically, it should allow for the adjustment of the attention mask to incorporate information about the dependence structure present in the task.
-    - Developing efficient data loading and preprocessing routines to handle simulation data in a format suitable for the Transformer. Specifically, this requires implementing a (learnable) Tokenizer that will lower all variables in the joint distribution to a token representation that can be processed by the Transformer.
+# Mid-level: Builder objects (recommended for production)
+trainer = NPE(
+    prior,
+    density_estimator=DensityEstimatorBuilder(
+        model="nsf",
+        hidden_features=64,
+        num_transforms=8,
+    ),
+    z_score=ZScoreConfig(theta="independent", x="structured"),
+)
 
-2. **Integrate with the `sbi` Package:**  Ensure the PyTorch implementation of the
-   Simformer seamlessly integrates with the existing `sbi` framework. This involves:
-   -  Implementing the appropriate loss functions for training the Simformer (as described in the paper). This should, at best, seamlessly integrate with the current infrastructure for training diffusion models within the sbi package.
-   - Creating a user-friendly API for training and using the Simformer, consistent with other `sbi` inference methods.
-   - Writing comprehensive unit tests to ensure the correctness and robustness of the implementation.
+# Low-level: Custom module (full control)
+trainer = NPE(prior, density_estimator=MyCustomFlow())
+```
 
-3. **Demonstrate Functionality and Performance:**
-   - Create tutorial notebooks showcasing how to use the Simformer for various inference tasks (parameter estimation, etc.).
-   - Compare the performance of the Simformer to existing SBI methods (e.g., NPE, NLE,
-     NRE) using the `mini-sbibm` benchmark available in `sbi`.  This will demonstrate
-     the advantages and potential limitations of the Simformer in different scenarios.
+The `DensityEstimatorBuilder` validates configuration at construction time (fail-fast), can be inspected (`builder.get_config()`), and clearly separates z-scoring from model building.
 
-**Expected Output:**
+#### Expected Outcomes
 
-- **MVP:** A working PyTorch implementation of the core Simformer algorithm, integrated
-   with `sbi`, which can be trained on a simple benchmark problem (e.g., inferring
-   parameters of a Gaussian distribution).
-- **Main Goal:** A fully functional and well-tested PyTorch-based Simformer
-   implementation within `sbi`, with a user-friendly API, comprehensive documentation,
-   and example notebooks demonstrating its use on various inference tasks and comparing
-   its performance to other SBI methods.
-- **Stretch Goal:** Explore and implement extensions to the Simformer improving training stability/efficiency with alternative training objectives, support for joint distributions with dynamic dimension, and flexible and structured Tokenizers that allow to assignment of embedding nets to variables of a certain data type (i.e. a cnn for an image), compressing it to a single (or few) tokens.
+1. **Fail-fast validation**: Invalid configurations caught at construction time, not during training
+2. **Typed, inspectable configuration**: Replace opaque builder callables with configuration objects that can be inspected, serialized, and validated
+3. **Separation of concerns**: Decouple z-score computation from model construction
+4. **Layered API**: High-level convenience (string-based) → mid-level (config objects) → low-level (custom builders)
+5. **Trainer integration**: Update NPE, NLE, NRE, FMPE trainers with backward compatibility for existing code
+6. **Migration path**: Deprecation warnings for legacy API, clear migration guide in documentation
+7. **Comprehensive tests**: Cover validation, configuration serialization, and backward compatibility
 
+#### Required Skills
 
-### 3) From "Stringly Typed" to "Strongly Typed" Arguments in `sbi`
+- Strong Python fundamentals (dataclasses, type hints, Protocols)
+- Familiarity with PyTorch `nn.Module` composition
+- Experience with API design and backward compatibility
+- Prior contributions to sbi or deep familiarity with the codebase strongly preferred
 
-#### Project Overview
+#### Resources
 
-- **Complexity**: Intermediate. Strong Python programming skills, e.g., understanding of Python data structures like dictionaries and lists, and familiarity with object-oriented programming, understanding of Python type hints.
-concepts (e.g., neural networks, transformers, backpropagation, optimization), basic knowledge of Bayesian inference.
-- **Duration**: 175-350, depending on background and prior experience.
-- **Mentors**: @janosg (@janfb)
+- [Zuko flows library](https://zuko.readthedocs.io/)
+- sbi's `neural_nets/factory.py` and `neural_nets/estimators/` modules
 
-This project aims to improve the robustness and developer experience of the `sbi`
-package by transitioning from "stringly typed" arguments to “strongly typed” arguments in
-key functions and classes (see [this blogpost](https://kobzol.github.io/rust/python/2023/05/20/writing-python-like-its-rust.html) or [this talk](https://www.youtube.com/watch?v=KTL-7qeAo1E) for details). Currently, `sbi` often uses strings to specify options,
-particularly for algorithm choices (e.g., `density_estimator="maf"`) and configuration
-dictionaries (e.g., `mcmc_parameters: Dict[str, Any]`). While flexible, this approach is
-prone to errors like typos, lacks autocompletion in IDEs, and makes it harder to
-discover available options. This project will introduce a more structured and type-safe
-way to specify these options, inspired by techniques used in Rust and outlined in the
-optimagic enhancement proposal
-([https://optimagic.readthedocs.io/en/latest/development/ep-02-typing.html](https://optimagic.readthedocs.io/en/latest/development/ep-02-typing.html)).
+| **Size** | **Difficulty** | **Mentors** |
+|----------|----------------|-------------|
+| Large (~350 hours) | Hard | TBC |
 
-This project offers a hands-on opportunity to learn and apply best practices in modern
-Python development, focusing on type safety and API design, skills that are highly
-valuable in any software engineering role.
+---
 
-**Project Goals:**
+### 3. Potential Function API Redesign
 
-1. **Identify Key Areas for Improvement:** Analyze the `sbi` codebase to identify functions and classes where stringly typed arguments are prevalent and could be replaced with stronger typing. This includes, but is not limited to:
-   - `density_estimator` arguments in inference methods.
-   - `mcmc_method` arguments.
-   - Configuration dictionaries like `mcmc_parameters`.
+#### Description
 
-2. **Implement Strong Typing:** Replace string-based options with more robust alternatives, such as:
-   - **Enums:** For choices with a fixed set of valid options (e.g., different density estimators or MCMC methods). This provides autocompletion and prevents typos.  This follows the pattern discussed in the provided [blog post](https://kobzol.github.io/rust/python/2023/05/20/writing-python-like-its-rust.html).
-   - **Pydantic Models (or Dataclasses):** For configuration dictionaries, replacing `Dict[str, Any]` with structured classes that define the expected fields and types. This provides validation and autocompletion for configuration parameters.  This is inspired by the optimagic enhancement proposal.
+sbi's potential function API (used for MCMC, variational inference, and rejection sampling) currently mixes stateful and stateless concerns. Classes bind observation data (`x_o`) implicitly via mutable state (`set_x()`), have inconsistent IID handling across subclasses, and exhibit unpredictable behavior during device transitions. This creates hidden dependencies and makes the code harder to maintain and extend.
 
-3. **Update Documentation and Tests:**  Thoroughly update the documentation and unit
-   tests to reflect the changes in the API. Ensure backward compatibility where
-   possible, or provide clear deprecation warnings and migration instructions.
+This project will redesign the potential function API to eliminate mutable state, provide explicit callable contracts, and offer a cleaner user experience. The implementation may use a functional approach (stateless functions with explicit binding) or stateless OOP (classes without mutable state)—both are valid within sbi's design philosophy. The key goals are removing hidden dependencies, consistent IID handling, and a layered API from convenience functions to low-level customization.
 
-**Expected Output:**
+#### Expected Outcomes
 
-- **MVP:** A refactored version of at least one key function (e.g., a function accepting a `density_estimator` argument) that uses enums instead of strings for option selection.  This should include updated documentation and tests.
-- **Main Goal:**  A significant portion of the `sbi` codebase refactored to use enums and Pydantic models (or dataclasses) for argument specification, leading to improved type safety, better developer experience, and reduced risk of user errors.  This should include comprehensive documentation and updated unit tests.
-- **Stretch Goal:** Explore generating documentation automatically from the typed definitions.
+1. **Explicit callable contracts**: Uniform `(theta, x)` signature across all potential types, no hidden state injection
+2. **Observation binding**: Clean mechanism to create sampler-compatible `theta -> log_prob` callables from potentials
+3. **Layered API**: High-level convenience (one-liner factories) → mid-level (explicit binding) → low-level (custom potentials with Protocol for type safety)
+4. **Consistent IID handling**: Each potential type explicitly documents and handles IID observations appropriately
+5. **Improved device handling**: Eliminate state-resetting bugs in `.to()` methods, clear error messages for device mismatches
+6. **Simplified VectorFieldPotential**: Reduce complexity through better composition without fragmenting into many classes
+7. **Migration path**: Phased deprecation of `set_x()` with clear warnings and migration guide
+8. **Comprehensive test suite**: Cover statelessness, IID handling per algorithm, custom potential validation, device consistency
+
+#### Required Skills
+
+- Strong Python fundamentals (Protocols, type hints, composition patterns)
+- Familiarity with MCMC and gradient-based sampling concepts
+- Experience with PyTorch autograd
+- Experience with Bayesian inference workflows (e.g., using PyMC, NumPyro, or sbi)
+- Familiarity with sbi's sampling infrastructure is a plus
+
+#### Resources
+
+- sbi's `inference/potentials/` module
+
+| **Size** | **Difficulty** | **Mentors** |
+|----------|----------------|-------------|
+| Medium (~175 hours) | Medium-Hard | TBC |
+
+---
+
+## Proposing Your Own Idea
+
+We welcome project proposals beyond the ideas listed above! If you have an idea that would benefit sbi, please:
+
+1. Open a [GitHub Discussion](https://github.com/sbi-dev/sbi/discussions) describing your idea
+2. Explain the problem it solves and the expected impact
+3. Discuss scope and feasibility with mentors before submitting your proposal
+
+Good candidates for self-proposed projects:
+
+- New inference methods from recent research papers
+- Improved diagnostics or visualization tools
+- Performance optimizations
+- Integration with other scientific Python libraries
+
+---
+
+## Application Guidelines
+
+Your proposal should include:
+
+1. **Project understanding**: Demonstrate you understand the problem and sbi's current implementation
+2. **Detailed plan**: Break the project into phases with clear milestones aligned to GSoC evaluations
+3. **Timeline**: Weekly goals (without time estimates per task, but with clear ordering)
+4. **Your background**: Relevant experience, coursework, or projects
+5. **Community engagement**: Reference any issues, PRs, or discussions you've participated in
+6. **Availability**: Confirm you can commit the required hours and note any planned absences
+
+**Important**: Contact mentors early to discuss your proposal and get feedback before the deadline.
+
+---
+
+## Mentors
+
+- **Jan Teusen (Boelts)** – GSoC Org Admin, sbi maintainer
+- more mentors to be confirmed.
+
+Contact us via [GitHub Discussions](https://github.com/sbi-dev/sbi/discussions) or via Discord.
