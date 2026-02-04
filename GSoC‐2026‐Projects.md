@@ -194,7 +194,85 @@ This project will redesign the potential function API to eliminate mutable state
 
 | **Size** | **Difficulty** | **Mentors** |
 |----------|----------------|-------------|
-| Medium (~175 hours) | Medium-Hard | TBC |
+| Medium (~175 hours) | Medium| TBC |
+
+---
+
+### 4. DataLoader Support for Large-Scale Training
+
+#### Description
+
+Currently, `append_simulations(theta, x)` requires loading all simulation data into memory as tensors. This doesn't scale for large datasets where simulations are stored on disk (HDF5, zarr, etc.), the dataset exceeds available RAM or GPU VRAM, or users want to leverage distributed GPU training.
+
+This project will add support for PyTorch Dataset objects, enabling out-of-core training with datasets of arbitrary size. The implementation includes streaming z-score computation using Welford's algorithm (O(1) memory), a refactored internal storage system using modern Python dataclasses, and comprehensive support for distributed training workflows.
+
+#### Goal API Design Example
+
+```python
+import h5py
+from torch.utils.data import Dataset
+from sbi.inference import NPE
+
+# Custom dataset for data on disk
+class HDF5Dataset(Dataset):
+    def __init__(self, path: str):
+        self.file = h5py.File(path, 'r')
+        self.theta = self.file['theta']
+        self.x = self.file['x']
+
+    def __len__(self):
+        return len(self.theta)
+
+    def __getitem__(self, idx):
+        return (
+            torch.tensor(self.theta[idx], dtype=torch.float32),
+            torch.tensor(self.x[idx], dtype=torch.float32),
+        )
+
+# Load dataset (data stays on disk, not in memory)
+dataset = HDF5Dataset("large_simulations.h5")  # 10M samples, 50GB
+
+# Create trainer and append dataset
+trainer = NPE(prior=prior)
+trainer.append_dataset(
+    dataset,
+    z_score_theta="independent",  # Required: explicit choice
+    z_score_x="none",  # e.g., for image data
+)
+
+# Train-z-score stats computed internally via streaming algorithm
+trainer.train(training_batch_size=1024)
+posterior = trainer.build_posterior()
+```
+
+#### Expected Outcomes
+
+1. **`append_dataset` method**: Accept PyTorch Dataset instead of tensors, with required z-score configuration
+2. **Streaming z-score computation**: Welford's algorithm for memory-efficient statistics computation
+3. **`SimulationStore` refactor**: Replace fragile parallel lists with type-safe dataclasses
+4. **Multi-round SNPE support**: Correct proposal handling for sequential training with datasets
+5. **Distributed training support**: Compatible with `DistributedSampler` and multi-GPU workflows
+6. **Comprehensive testing**: Validate with real large datasets and distributed training scenarios
+7. **Documentation**: How-to guide for "Training with Large Datasets" covering HDF5, zarr, and distributed setups
+
+#### Required Skills
+
+- PyTorch DataLoader/Dataset ecosystem
+- Experience with large-scale data handling (HDF5, zarr, or similar)
+- Understanding of distributed training concepts (helpful but can be learned)
+- Familiarity with streaming algorithms (Welford's algorithm can be learned)
+- Strong Python fundamentals (dataclasses, type hints)
+
+#### Resources
+
+- [PyTorch DataLoader documentation](https://pytorch.org/docs/stable/data.html)
+- [Welford's online algorithm](https://en.wikipedia.org/wiki/Algorithms_for_calculating_variance#Welford's_online_algorithm)
+- sbi's `inference/trainers/base.py` and `get_dataloaders` method
+- Related PR discussion: [#1738](https://github.com/sbi-dev/sbi/pull/1738)
+
+| **Size** | **Difficulty** | **Mentors** |
+|----------|----------------|-------------|
+| Medium (~175 hours) | Medium | TBC |
 
 ---
 
