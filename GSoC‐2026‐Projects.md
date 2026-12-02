@@ -200,6 +200,8 @@ This project will redesign the potential function API to eliminate mutable state
 
 ### 4. DataLoader Support for Large-Scale Training
 
+**Status (December 2026):** this project was not part of GSoC 2026. The maintainers implement it themselves, and the design has changed since this description: users will pass no z-score settings, and sbi will not ship an HDF5 dataset class. See [discussion #2220](https://github.com/sbi-dev/sbi/discussions/2220).
+
 #### Description
 
 Currently, `append_simulations(theta, x)` requires loading all simulation data into memory as tensors. This doesn't scale for large datasets where simulations are stored on disk (HDF5, zarr, etc.), the dataset exceeds available RAM or GPU VRAM, or users want to leverage distributed GPU training.
